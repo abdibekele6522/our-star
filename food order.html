@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blue Crest Restaurant | Food Order & Payment</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .cta {
+      background: #26a69a; color: white; border: none; padding: 10px 20px; border-radius: 6px;
+      cursor: pointer; margin: 10px 0 20px; transition: background .3s; display:inline-block; text-decoration:none;
+    }
+    .cta:hover { background: #ff6600; }
+
+
+    header {
+      background: #26a69a;
+      color: white;
+      text-align: center;
+      padding: 1.5em 0;
+    }
+
+    main {
+      width: 85%;
+      margin: 30px auto;
+    }
+
+    .menu, .summary, .payment {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 7px #26a69a;
+    }
+
+    .menu-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .item {
+      width: 45%;
+      margin-bottom: 20px;
+      background: #fdfdfd;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .item:hover {
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    .item h3 { margin-bottom: 5px; }
+    .item p {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .food-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #ccc;
+    }
+
+    .item input {
+      width: 60px;
+      padding: 5px;
+      text-align: center;
+    }
+
+    button {
+      background: #26a69a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover { background: #26a69a; }
+
+    .hidden { display: none; }
+
+    footer {
+      text-align: center;
+      background: #26a69a;
+      color: white;
+      padding: 10px;
+    }
+
+    input, select {
+      display: block;
+      margin: 10px 0;
+      padding: 8px;
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    h2 { color: #26a69a; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍽️ Blue Crest Restaurant</h1>
+    <p>Order your favorite dishes easily and pay online!</p>
+  </header>
+
+  <main>
+    <!-- Food Menu -->
+    <section class="menu">
+      <h2>Food Menu</h2>
+      <div class="menu-items">
+
+        <div class="item">
+          <h3>Best Crispy Lemon Garlic Herb Salmon</h3>
+          <p><span>Price: $18.50</span><img src="food.jpg/Best-Crispy-Lemon-Garlic-Herb-Salmon-IMAGES-19.jpg" class="food-img" alt="Salmon"></p>
+          <input type="number" id="salmonHerb" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Chicken Club Sandwiches</h3>
+          <p><span>Price: $12.00</span><img src="food.jpg/chicken-club-sandwiches-one.jpg" class="food-img" alt="Club Sandwich"></p>
+          <input type="number" id="clubSandwich" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Chicken Roulade Truffle</h3>
+          <p><span>Price: $15.00</span><img src="food.jpg/chicken-roulade-truffle-1200.jpg" class="food-img" alt="Chicken Roulade"></p>
+          <input type="number" id="rouladeTruffle" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Chicken Roulade (The Cozy Apron)</h3>
+          <p><span>Price: $16.00</span><img src="food.jpg/chicken-roulade_thecozyapron_1.jpg" class="food-img" alt="Roulade Cozy"></p>
+          <input type="number" id="rouladeCozy" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Eitalliano Pizza</h3>
+          <p><span>Price: $11.50</span><img src="food.jpg/eitalliano pizza.jpg" class="food-img" alt="Pizza"></p>
+          <input type="number" id="eitallianoPizza" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Pan-Seared Salmon</h3>
+          <p><span>Price: $17.50</span><img src="food.jpg/Pan-Seared-Salmon-   Leads-04-Angle.jpg" class="food-img" alt="Pan Salmon"></p>
+          <input type="number" id="panSalmon" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Pan Seared Salmon (Classic)</h3>
+          <p><span>Price: $17.00</span><img src="food.jpg/pan-seared-salmon-6.jpg" class="food-img" alt="Classic Salmon"></p>
+          <input type="number" id="classicSalmon" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Pan-Seared Salmon Recipe</h3>
+          <p><span>Price: $18.00</span><img src="food.jpg/pan-seared-salmon-recipe.jpg" class="food-img" alt="Recipe Salmon"></p>
+          <input type="number" id="recipeSalmon" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Pasta</h3>
+          <p><span>Price: $10.00</span><img src="food.jpg/pasta.jpg" class="food-img" alt="Pasta"></p>
+          <input type="number" id="pasta" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Pizza</h3>
+          <p><span>Price: $11.00</span><img src="food.jpg/pizza.jpg" class="food-img" alt="Pizza"></p>
+          <input type="number" id="pizza" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Salad</h3>
+          <p><span>Price: $8.50</span><img src="food.jpg/salad.jpg" class="food-img" alt="Salad"></p>
+          <input type="number" id="salad" min="0" value="0">
+        </div>
+
+        <div class="item">
+          <h3>Sandwich</h3>
+          <p><span>Price: $9.00</span><img src="food.jpg/bglikbv_edited-1300x1300.jpg" class="food-img" alt="Sandwich"></p>
+          <input type="number" id="sandwich" min="0" value="0">
+        </div>
+      </div>
+
+      <button id="calculateBtn">Calculate Total</button>
+    </section>
+
+    <!-- Order Summary -->
+    <section class="summary">
+      <h2>Order Summary</h2>
+      <p id="orderDetails">No items added yet.</p>
+      <h3 id="totalAmount">Total: $0</h3>
+    </section>
+
+   
+
+        <button type="submit">Email to pay</button> 
+         <div style="margin-top:18px;">
+          <a class="cta" href="food.html">BACK</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 BLUE CREST RESTAURANT | All Rights Reserved</p>
+  </footer>
+
+<script>
+  // CALCULATE ORDERS
+  document.getElementById('calculateBtn').addEventListener('click', function() {
+    const items = [
+      { id: 'salmonHerb', name: 'Best Crispy Lemon Garlic Herb Salmon', price: 18.50 },
+      { id: 'clubSandwich', name: 'Chicken Club Sandwiches', price: 12.00 },
+      { id: 'rouladeTruffle', name: 'Chicken Roulade Truffle', price: 15.00 },
+      { id: 'rouladeCozy', name: 'Chicken Roulade (The Cozy Apron)', price: 16.00 },
+      { id: 'eitallianoPizza', name: 'Eitalliano Pizza', price: 11.50 },
+      { id: 'panSalmon', name: 'Pan-Seared Salmon', price: 17.50 },
+      { id: 'classicSalmon', name: 'Pan Seared Salmon (Classic)', price: 17.00 },
+      { id: 'recipeSalmon', name: 'Pan-Seared Salmon Recipe', price: 18.00 },
+      { id: 'pasta', name: 'Pasta', price: 10.00 },
+      { id: 'pizza', name: 'Pizza', price: 11.00 },
+      { id: 'salad', name: 'Salad', price: 8.50 },
+      { id: 'sandwich', name: 'Sandwich', price: 9.00 }
+    ];
+
+    let total = 0;
+    let details = "";
+
+    items.forEach(item => {
+      const qty = parseInt(document.getElementById(item.id).value) || 0;
+      if (qty > 0) {
+        total += qty * item.price;
+        details += `${item.name} x${qty}\n`;
+      }
+    });
+
+    if (!details) details = "No items added.";
+    document.getElementById('orderDetails').textContent = details;
+    document.getElementById('totalAmount').textContent = `Total: $${total.toFixed(2)}`;
+
+    // Save for email
+    window.orderText = details;
+    window.orderTotal = total.toFixed(2);
+  });
+
+
+  // EMAIL TO PAY
+  document.querySelector("button[type='submit']").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    if (!window.orderText) {
+      alert("Please calculate your order first.");
+      return;
+    }
+
+    const receiver = "jamestolera653@gmail.com";
+    const subject = "Restaurant Order Payment";
+    const body = 
+`--- BLUE CREST RESTAURANT ORDER ---
+
+Order Summary:
+${window.orderText}
+
+Total Amount: $${window.orderTotal}
+
+Please proceed with payment.
+Thank you for choosing Blue Crest Restaurant!
+----------------------------------`;
+
+    // Gmail compose link
+    const gmailUrl =
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${receiver}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = gmailUrl;
+  });
+</script>
+
+</body>
+</html> 

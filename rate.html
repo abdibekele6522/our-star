@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Submit Rating</title>
+
+<style>
+    body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+    .box { background: white; padding: 20px; width: 300px; margin: auto; border-radius: 10px;
+           box-shadow: 0 0 10px rgba(0,0,0,0.1); text-align: center; }
+    .stars span { font-size: 30px; cursor: pointer; color: #ccc; }
+    .stars .active { color: gold; }
+    input { width: 90%; padding: 10px; margin-top: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    button { margin-top: 10px; padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+</style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">⭐ Rate Bluecrest Hotel</h2>
+
+<div class="box">
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <div class="stars">
+        <span data-val="1">★</span>
+        <span data-val="2">★</span>
+        <span data-val="3">★</span>
+        <span data-val="4">★</span>
+        <span data-val="5">★</span>
+    </div>
+
+    <button onclick="submitRating()">Submit</button>
+
+    <p style="margin-top:15px;">
+        <a href="BlueCrest_Web.html">👉 View All Ratings</a>
+    </p>
+</div>
+
+<script>
+let rating = 0;
+
+// Highlight selected stars
+document.querySelectorAll(".stars span").forEach(star => {
+    star.onclick = function() {
+        rating = this.getAttribute("data-val");
+        document.querySelectorAll(".stars span").forEach(s => s.classList.remove("active"));
+        for (let i = 0; i < rating; i++) {
+            document.querySelectorAll(".stars span")[i].classList.add("active");
+        }
+    };
+});
+
+function submitRating() {
+    let name = document.getElementById("name").value;
+
+    if (!name || rating == 0) {
+        alert("Please enter your name and select a rating.");
+        return;
+    }
+
+    let newReview = { name: name, rating: rating };
+
+    let saved = JSON.parse(localStorage.getItem("hotelRatings")) || [];
+    saved.push(newReview);
+
+    localStorage.setItem("hotelRatings", JSON.stringify(saved));
+
+    alert("Thank you! Your rating has been submitted.");
+    document.getElementById("name").value = "";
+    rating = 0;
+    document.querySelectorAll(".stars span").forEach(s => s.classList.remove("active"));
+}
+</script>
+
+</body>
+</html>
