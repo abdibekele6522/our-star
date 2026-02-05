@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLUE CREST Restaurant Menu</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f9fafc;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cta {
+      background: #26a69a; color: white; border: none; padding: 10px 20px; border-radius: 6px;
+      cursor: pointer; margin: 10px 0 20px; transition: background .3s; display:inline-block; text-decoration:none;
+    }
+    .cta:hover { background: #ff6600; }
+
+
+    header {
+      background-color: #26a69a;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    .menu-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    }
+
+    .menu-title {
+      text-align: center;
+      color: #26a69a;
+      margin-bottom: 25px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #26a69a;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f5fa;
+    }
+
+    td.price {
+      text-align: right;
+      font-weight: bold;
+      color: #ff6600;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #26a69a;
+      color: white;
+      padding: 15px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍽️ BLUE CREST Restaurant</h1>
+  </header>
+
+  <div class="menu-container">
+    <h2 class="menu-title">Our Delicious Menu</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Food Name</th>
+          <th>Price</th>
+        </tr>
+
+
+
+
+        <div style="margin-top:18px;">
+          <a class="cta" href="food.html">BACK</a>
+        </div>
+    
+
+
+
+      </thead>
+      <tbody id="menuList">
+        <!-- Menu will be loaded here by JavaScript -->
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 BLUE CREST Restaurant. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const menu = [
+      { name: "Best Crispy Lemon Garlic Herb Salmon", price: 18.50 },
+      { name: "Chicken Club Sandwiches", price: 12.00 },
+      { name: "Chicken Roulade Truffle", price: 15.00 },
+      { name: "Chicken Roulade (The Cozy Apron)", price: 16.00 },
+      { name: "Eitalliano Pizza", price: 11.50 },
+      { name: "Pan-Seared Salmon", price: 17.50 },
+      { name: "Pan Seared Salmon (Classic)", price: 17.00 },
+      { name: "Pan-Seared Salmon Recipe", price: 18.00 },
+      { name: "Pasta", price: 10.00 },
+      { name: "Pizza", price: 11.00 },
+      { name: "Salad", price: 8.50 },
+      { name: "Sandwich", price: 9.00 }
+    ];
+
+    const tableBody = document.getElementById("menuList");
+
+    menu.forEach(item => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${item.name}</td>
+        <td class="price">$${item.price.toFixed(2)}</td>
+      `;
+      tableBody.appendChild(row);
+    });
+  </script>
+
+</body>
+</html>
+

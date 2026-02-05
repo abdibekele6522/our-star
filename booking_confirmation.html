@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Confirmation | BlueCrest Reservation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #26a69a;
+      color: white;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    main {
+      width: 90%;
+      max-width: 800px;
+      background: white;
+      margin-top: 30px;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #26a69a;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px;
+      background: #26a69a;
+      color: #fff;
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>BlueCrest Booking System</header>
+
+  <main>
+    <h1>Thank You for Your Booking!</h1>
+    <p>Your reservation has been confirmed. We’re excited to welcome you soon!</p>
+    <p><strong>Reservation ID:</strong> #HY12345</p>
+    <p><strong>Hotel:</strong> Bluecrest Regency Addis Abeba City</p>
+    <p><strong>Check-in:</strong> November 12, 2025</p>
+    <p><strong>Check-out:</strong> November 15, 2025</p>
+
+    <div style="margin-top:18px;">
+          <a class="cta" href="wedding and celebratiion.html">BACK</a>
+        </div>
+  </main>
+
+  <footer>&copy; 2025 BlueCrest Hotels Corporation — All Rights Reserved</footer>
+
+  <!-- ✅ Your Tracking / Analytics Script -->
+  <script>
+  /* v2020-10-02 - Turn on Search and Shopping Cart */
+  (function () {
+    // Added to stop test conversions 2021-05-20
+    if (!encodeURI(document.referrer).match( /\.hyattstg\.|\.hyattuat1\./)){
+      var sjrn     = {};
+      sjrn.cid     = '';
+      var sjrnIds   = [];
+      var sjrnStr  = '';
+   
+      var sjrnStr  = window.location.search.slice(1);
+      var hParams = sjrnStr.split(/\&/);
+  
+      for (var tag in hParams) {
+        b = hParams[tag].split('=')[1];
+        b = b.replace(/\%0A/g,'');
+        sjrn[hParams[tag].split('=')[0]] = decodeURIComponent(b);
+      }
+      
+      if (typeof(sjrn.p) !== "undefined" && sjrn.p > '') {
+        sjrn.hpid    = typeof sjrn.hprid !== 'undefined' ? sjrn.hprid : 'none';
+        sjrn.hd1     = typeof sjrn.hd1 !== 'undefined' ? sjrn.hd1 : '';
+        sjrn.hd2     = typeof sjrn.hd2 !== 'undefined' ? sjrn.hd2 : '';
+        sjrn.hc1     = typeof sjrn.hc1 !== 'undefined' ? sjrn.hc1 : '';
+        sjrn.hconfno = typeof sjrn.hconfno !== 'undefined' ? sjrn.hconfno : '';
+        sjrn.hp      = typeof sjrn.hp  !== 'undefined' ? sjrn.hp : '';
+        sjrn.ha1     = '';
+        sjrn.hcu     = "USD"; /* currency always USD */
+  
+        sjrn.hpid = sjrn.hpid.toLowerCase();
+        var p = sjrn.p.toUpperCase();
+        sjrn.pgid = p;
+        sjrn.pc   = p;
+        sjrn.cid  = sjrn.hd1+'|'+sjrn.hd2+'|'+sjrn.hpid+'|'+sjrn.hc1+'|'+sjrn.hdc+'|'+sjrn.hrp+'|'+sjrn.pc+'|'+encodeURI(document.referrer);
+  
+        sjrn.hdc     = typeof sjrn.hrp !== 'undefined' ? sjrn.hrp : '';   /* switching hrp to hdc (but send in debug line above before changing) */
+  
+        var fireSjrnCP = true;
+        if (p === 'SEARCH_RESULTS' || p === 'ROOMS_AND_RATES' || p === 'ROOM_TYPES') { 
+          sjrn.et = 'hs';
+          sjrn.pt = "SEARCH";
+  
+        } else if (p === 'PURCHASE_CONFIRMATION' || p === 'CONFIRMATION') { 
+          sjrn.et  = 'hc';
+          sjrn.pt  = 'CONVERSION';
+  
+        } else if(p === 'GUEST_INFO') {
+          sjrn.et = 'hcart';
+          sjrn.pt = 'SHOPPING_CART';
+          
+        } else {
+          sjrn.et = 'hp';
+          sjrn.pt = 'HOME_PAGE';
+        }
+      }
+
+      if (sjrnIds.length > 0) {
+        sjrnStr  = '';      
+        sjrn.cid = sjrn.cid.replace(/\|+$/,'');
+        
+        for (var tag in sjrn) {
+          if (sjrn[tag] > '') {
+            sjrnStr += tag + '=' + encodeURIComponent(sjrn[tag]) + '&';
+          }
+        }
+  
+        sjrnStr = sjrnStr.replace(/\&$/,'');
+
+        sjrnIds.forEach(sjrnId => {
+          var pl = document.createElement('script');
+          pl.type = 'text/javascript';
+          pl.async = true;
+          pl.src = 'https://beacon.sojern.com/pixel/p/'+sjrnId+'?'+sjrnStr;
+          (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(pl);
+        })
+      }
+
+      /* Fire Sojern Master Pixel */
+      if (typeof sjrn.pt !== 'undefined') {
+        var params = sjrn;
+        var paramsArr = [];
+        for(key in params) { paramsArr.push(key + '=' + encodeURIComponent(params[key])) };
+    
+        var pl = document.createElement('script');
+        pl.type = 'text/javascript';
+        pl.async = true;
+        pl.src = "https://beacon.sojern.com/pixel/cp/7?f_v=cp_v1_js&p_v=1&" + paramsArr.join('&');
+        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(pl);
+      }
+    }
+  })();
+  </script>
+</body>
+</html>

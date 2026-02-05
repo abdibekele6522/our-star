@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BLUE CREST Food Dishes</title>
+  <style>
+    /* ========== GLOBAL STYLES ========== */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body { background-color: #fafafa; color: #333; line-height: 1.6; }
+
+    /* ========== HEADER ========== */
+    .site-header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #26a69a; color: #fff; padding: 20px 40px; flex-wrap: wrap;
+    }
+    .logo { font-size: 1.6rem; font-weight: bold; letter-spacing: 1px; }
+    .navbar ul { list-style: none; display: flex; gap: 20px; }
+    .navbar a { color: #fff; text-decoration: none; font-weight: 500; transition: color .3s; }
+    .navbar a:hover { color: #ffcc00; }
+
+    /* ========== MAIN CONTENT ========== */
+    .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+    .card {
+      background: #fff; border-radius: 12px; box-shadow: 0 4px 10px #26a69a;
+      margin-bottom: 40px; padding: 30px; text-align: center;
+    }
+    .card h2 { color: #26a69a; margin-bottom: 10px; }
+    .muted { color: #666; font-size: .95rem; margin-bottom: 15px; }
+
+    .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .room {
+      background: #fdfdfd; border: 1px solid #ddd; border-radius: 10px; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .room:hover { transform: scale(1.03); box-shadow: 0 6px 16px rgba(0,0,0,.1); }
+    .room img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .room h3 { margin: 10px 0; color: #004080; }
+    .price { color: #ff6600; font-weight: bold; font-size: 1.1rem; }
+    .cta {
+      background: #26a69a; color: white; border: none; padding: 10px 20px; border-radius: 6px;
+      cursor: pointer; margin: 10px 0 20px; transition: background .3s; display:inline-block; text-decoration:none;
+    }
+    .cta:hover { background: #ff6600; }
+
+    /* ========== FOOTER ========== */
+    .site-footer { background: #26a69a; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    .site-footer p { margin: 5px 0; font-size: .95rem; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .site-header { flex-direction: column; text-align: center; }
+      .navbar ul { flex-direction: column; gap: 10px; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER SECTION -->
+  <header class="site-header">
+    <div class="logo">🍽️ BLUE CREST</div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="BlueCrest_Web.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <div class="right">
+    <a class="btn" href="https://www.google.com/maps?q=Meskel+Square,+Addis+Ababa" target="_blank" rel="noopener">LOCATIONS ▾</a>
+</div>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="promo">
+
+      <!-- CARD 1 -->
+      <div class="card">
+        <h2>Welcome To BLUE CREST Food Dishes</h2>
+        <p class="muted">Save up to 25% on selected foods when ordering constantly.</p>
+
+        <div class="rooms">
+          <article class="room">
+            <img src="food.jpg/Best-Crispy-Lemon-Garlic-Herb-Salmon-IMAGES-19.jpg" alt="Chicken Roulade">
+            <h3>Special Crispy-Lemon-Garlic-Herb-Salmon</h3>
+            <p class="muted">Sweet Crispy-Lemon-Garlic-Herb-Salmon</p>
+                      </article>
+
+          <article class="room">
+            <img src="food.jpg/chicken-club-sandwiches-one.jpg" alt="chicken-club-sandwiches">
+            <h3>Special chicken-club-sandwiches</h3>
+            <p class="muted">Delicious chicken-club-sandwiches</p>
+                      </article>
+
+          <article class="room">
+            <!-- encoded space in filename; better to rename file to no spaces -->
+            <img src="food.jpg/chicken-roulade-truffle-1200.jpg" alt="chicken-roulade-truffle">
+            <h3>Special chicken-roulade-truffle</h3>
+            <p class="muted">Authentic chicken-roulade-truffle</p>
+          </article>
+
+          <article class="room">
+            <img src="food.jpg/chicken-roulade_thecozyapron_1.jpg" alt="chicken-roulade_thecozyapron">
+            <h3>chicken-roulade_thecozyapron</h3>
+            <p class="muted">Special chicken-roulade_thecozyapron</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card">
+        <h2>Welcome Again To BLUE CREST Food Dishes</h2>
+        <p class="muted">Save up to 25% on selected foods when ordering constantly.</p>
+
+        <div class="rooms">
+          <article class="room">
+            <img src="food.jpg/eitalliano pizza.jpg" alt="Salad">
+            <h3>eitalliano pizza</h3>
+            <p class="muted">Special eitalliano pizza</p>
+          </article>
+
+          <article class="room">
+            <img src="food.jpg/Pan-Seared-Salmon-   Leads-04-Angle.jpg" alt="Pizza">
+            <h3>Special Pan-Seared-Salmon-   Leads-04-Angle</h3>
+            <p class="muted">Sweet special Pan-Seared-Salmon-   Leads-04-Angle</p>
+          </article>
+
+          <article class="room">
+            <img src="food.jpg/pan-seared-salmon-6.jpg" alt="pan-seared-salmon">
+            <h3>Special pan-seared-salmon</h3>
+            <p class="muted">Delicious pan-seared-salmon</p>
+          </article>
+
+          <article class="room">
+            <img src="food.jpg/pan-seared-salmon-recipe.jpg" alt="pan-seared-salmon-recipe">
+            <h3>pan-seared-salmon-recipe</h3>
+            <p class="muted">It’s so sweet</p>
+         </article>
+        </div>
+      </div>
+
+      <!-- CARD 3 (OTHER FAVORITE FOODS) -->
+      <div class="card">
+        <h2>OTHER FAVORITE FOODS</h2>
+        <p class="muted">Save up to 25% on selected foods when ordering constantly.</p>
+
+        <div class="rooms">
+          <article class="room">
+            <img src="food.jpg/pasta.jpg" alt="Crispy Salmon">
+            <h3>Pasta</h3>
+            <p class="muted">Delicious and so sweat food</p>
+          </article>
+
+          <article class="room">
+            <img src="food.jpg/pizza.jpg" alt="Special Pizza">
+            <h3>Special Pizza</h3>
+            <p class="muted">Sweet special pizza</p>
+          </article>
+
+          <article class="room">
+            <img src="food.jpg/salad.jpg" alt="Chicken Roulade">
+            <h3>Special salad</h3>
+            <p class="muted">Delicious salad</p>
+          </article>
+
+          <article class="room">
+            <img src="food.jpg/sandwitch.jpg" alt="Italiano Pizza">
+            <h3>Special Sandwich</h3>
+            <p class="muted">It’s so sweet</p>
+          </article>
+        </div>
+
+        <!-- ORDER button -->
+        <div style="margin-top:18px;">
+          <a class="cta" href="food order.html">ORDER</a>
+        </div>
+
+
+        <div style="margin-top:18px;">
+          <a class="cta" href="BlueCrest_Web.html">HOME</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER SECTION -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-content">
+      <p>&copy; 2025 BLUE CREST Food Dishes. All Rights Reserved.</p>
+      <p>📞 Contact us: +251-900-123-456 | 📧 bluecrestfoods@gmail.com</p>
+      <p>📍 Addis Ababa, Ethiopia</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function openBooking(item, price) {
+      // placeholder action - replace with modal or navigation if you build order page
+      alert('You selected: ' + item + '\nTotal Price: $' + Number(price).toFixed(2));
+    }
+  </script>
+</body>
+</html>

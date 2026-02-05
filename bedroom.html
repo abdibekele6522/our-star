@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bluecrest Hotel | Room Offers</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color: #222;
+      background-color: #fafafa;
+    }
+
+    /* ==== HEADER ==== */
+    .site-top {
+      position: fixed;
+      left: 0; right: 0; top: 0;
+      height: 64px;
+      background: rgba(6,22,30,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 30;
+    }
+    .site-top .left { display: flex; gap: 18px; align-items: center; }
+    .hamburger { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+    .hamburger span { width: 20px; height: 2px; background: #fff; border-radius: 2px; }
+    .brand { color: #fff; font-weight: 700; letter-spacing: 2px; }
+    .logo-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 10px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .site-top .right { display: flex; gap: 12px; align-items: center; }
+    .btn {
+      background: rgb(245, 243, 243);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 8px 12px;
+      border-radius: 4px;
+      color: #070707;
+      cursor: pointer;
+    }
+
+    /* ==== MOBILE MENU ==== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; top: 64px;
+      background: #071226;
+      color: #fff;
+      z-index: 29;
+      padding: 12px;
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 8px 0;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* ==== MAIN CONTENT ==== */
+    main.container {
+      margin-top: 100px;
+      padding: 40px;
+      max-width: 1300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .promo h2 {
+      font-size: 32px;
+      color: #26a69a;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .promo .muted {
+      text-align: center;
+      font-size: 17px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .rooms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .room {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+
+    .room:hover {
+      transform: scale(1.03);
+    }
+
+    .room img {
+      width: 100%;
+      height: 350px; /* enlarged size */
+      object-fit: cover;
+    }
+
+    .room h3 {
+      font-size: 20px;
+      color: #26a69a;
+      margin-top: 12px;
+    }
+
+    .room .price {
+      font-size: 18px;
+      color: #00aaff;
+      margin-top: 8px;
+    }
+
+    .room .muted {
+      font-size: 15px;
+      color: #666;
+      margin: 8px 0 15px;
+    }
+
+    .cta {
+      background: #26a69a;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+    .cta:hover {
+      background: #008ecc;
+    }
+
+    /* ==== FOOTER ==== */
+    footer {
+      background: #061a2b;
+      color: #fff;
+      padding: 60px 50px 30px;
+      margin-top: 80px;
+    }
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .footer-column {
+      flex: 1;
+      min-width: 250px;
+    }
+    .footer-column h3 {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #00aaff;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    .footer-column p, .footer-column a {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #ccc;
+      text-decoration: none;
+    }
+    .footer-column a:hover {
+      color: #00aaff;
+    }
+    .social-icons {
+      margin-top: 12px;
+    }
+    .social-icons a {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: #00aaff;
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 32px;
+      margin-right: 10px;
+      transition: 0.3s;
+    }
+    .social-icons a:hover {
+      background: #fff;
+      color: #00aaff;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-top: 40px;
+      text-align: center;
+      padding-top: 20px;
+      color: #bbb;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==== HEADER ==== -->
+  <div class="site-top">
+    <div class="left">
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <div class="brand">BLUECREST HOTEL AND RESORTS</div>
+    </div>
+    <div class="logo-center">BLUECREST HOTEL</div>
+    <div class="right">
+      <!--
+      <button class="btn">LOCATIONS ▾</button>
+      <button class="btn">BOOK</button>
+      -->
+       <div class="right">
+  <!-- Location Button -->
+  <a class="btn" href="https://www.google.com/maps/place/Meskel+Square,+Addis+Ababa" target="Meskel+Square,+Addis+Ababa">
+    LOCATIONS ▾
+  </a>
+
+  <!-- Booking Button -->
+  <a class="btn" href="room_booking.html">
+    BOOK
+  </a>
+</div>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="BlueCrest_Web.html">Hotel</a>
+    <a href="suits.html">Suites</a>
+    <a href="offer.html">Exclusive Offers</a>
+    <a href="food.html">Dining</a>
+    <a href="wedding and celebratiion.html">Events</a>
+    <a href="hall.htm">Meetings</a>
+    <a href="Wedding.html">Weddings</a>
+    <a href="spa.html">Spa & Pool</a>
+    <a href="gallary.html">Gallery</a>
+  </div>
+
+  <!-- ==== MAIN SECTION ==== -->
+  <main class="container">
+    <section class="promo">
+      <h2>Limited-time Summer Offer</h2>
+      <p class="muted">Save up to 25% on selected rooms when booking 3+ nights. Complimentary breakfast included.</p>
+
+      <div class="rooms">
+        <article class="room">
+          <img src="room.jpg/VVIP bedrooms.webp" alt="VVIP room">
+          <h3>BLUE CREST VVIP Rooms</h3>
+         <p class="muted">City view, queen bed, free Wi-Fi.
+          Our Bluecrest Hotel Single Bedrooms offer modern
+        A warm, modern bedroom with beige, gold, and brown 
+        tones, featuring a centrally placed chandelier, 
+        a bed on the right with soft lighting, and a cozy 
+        seating area positioned at the back of the room.
+        </p>
+        </article>
+
+        <article class="room">
+          <img src="room.jpg/VIP Bedroom.jpg" alt="VIP">
+          <h3>BLUE CREST VIP Bedrooms</h3>
+          <p class="muted">Spacious suite with living area and Wi-Fi.
+            Our Bluecrest Hotel Twin Bedrooms offer modern comfort 
+            with two spacious beds, elegant décor, and warm ambient lighting. 
+            Designed for relaxation, the room features floor-to-ceiling windows, 
+            plush furnishings, and all essential amenities to ensure guests 
+            enjoy a peaceful and refreshing stay.
+          </p>
+        </article>
+
+        <article class="room">
+          <img src="room.jpg/Standard bedroom.jpg" alt="Standard Room">
+          <h3>BLUE CREST STANDARD Room</h3>
+          <p class="muted">
+             A soft, modern bedroom decorated in light beige and 
+             lavender tones, with the bed centered against the wall and 
+             placed directly under warm wall lights. The window on the 
+             right brightens the room, while simple décor and clean 
+             positioning create a calm, balanced look.
+          </p>
+        </article>
+<!--
+        <article class="room">
+          <img src="room.jpg/double bedroom.jpg" alt="Single BedRoom">
+          <h3>BLUE CREST Single BedRoom</h3>
+          <p class="muted">Comfortable bed for single with Wi-Fi.</p>
+        </article>
+        -->
+
+        <article class="room">
+          <img src="room.jpg/room twin bed.webp" alt="Twin BedRoom">
+          <h3>BLUE CREST Twin BedRoom</h3>
+          <p class="muted">Comfortable bed for friends(couple) with Wi-Fi.
+            Our Bluecrest Hotel Twin Bedrooms offer modern comfort 
+            with two spacious beds, elegant décor, and warm ambient lighting. 
+            Designed for relaxation, the room features floor-to-ceiling windows, 
+            plush furnishings, and all essential amenities to ensure guests 
+            enjoy a peaceful and refreshing stay.
+          </p>
+        </article>
+
+        <article class="room">
+          <img src="room.jpg/room twin.webp" alt="Twin BedRoom">
+          <h3>BLUE CREST Twin BedRoom</h3>
+          <p class="muted">Comfortable bed for single with Wi-Fi.
+            Our Bluecrest Hotel Twin Bedrooms offer modern comfort 
+            with two spacious beds, elegant décor, and warm ambient lighting. 
+            Designed for relaxation, the room features floor-to-ceiling windows, 
+            plush furnishings, and all essential amenities to ensure guests 
+            enjoy a peaceful and refreshing stay.
+          </p>
+        </article>
+
+
+        <article class="room">
+          <img src="room.jpg/room.webp" alt="Single BedRoom">
+          <h3>BLUE CREST Single BedRoom</h3>
+         
+          <p class="muted">
+            A bright, modern room with soft beige walls and 
+            carpet, accented by yellow cushions and a yellow stool. 
+            The bed is positioned on the left, seating area in the center, 
+            and a sleek desk on the right. Two windows on the far wall 
+            provide a clear city view, adding natural light into the room.
+          </p>
+        </article>
+
+
+        <article class="room">
+          <img src="room.jpg/room1.webp" alt="Single BedRoom">
+          <h3>BLUE CREST Single BedRoom</h3>
+          
+          <p class="muted">Comfortable bed for single with Wi-Fi.
+            A modern room in soft beige and white tones, featuring 
+            a sleek marble sink area and a large glass door that 
+            opens to a refreshing view of trees and natural light.
+          </p>
+
+          
+          <br><br>
+        </article>
+      </div>
+      <br>
+      <div>
+       <article class="room">
+                   <h3>BOOK OUR BEDROOMS</h3>
+         
+         <div style="margin-top:18px;">
+          <a class="cta" href="room_booking.html">BOOK NOW</a>
+          
+        </div>
+        <br><br>
+       
+        <div style="margin-top:18px;">
+          <a class="cta" href="BlueCrest_Web.html">BACK</a>
+        </div>
+        </div>          
+        </article>
+      
+      
+    </section>
+  </main>
+
+  <!-- ==== FOOTER ==== -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>BLUECREST HOTEL & RESORTS</h3>
+        <p>Experience comfort, luxury, and Ethiopian hospitality at Bluecrest Hotel & Resorts — your perfect destination for leisure and business in Addis Ababa.</p>
+      </div>
+      <div class="footer-column">
+        <h3>QUICK LINKS</h3><br>
+        <a href="BlueCrest_Web.html">Home</a><br>
+        <a href="bedroom.html">Rooms</a><br>
+        <a href="suits.html">Suits</a>
+        <a href="food.html">Dining</a><br>
+        <a href="wedding and celebratiion.html">Events</a><br>
+        <a href="Spa & pool.html">Spa & Pool</a>
+      </div>
+      <div class="footer-column">
+        <h3>CONTACT US</h3>
+        <p>📍 Meskel Square, Addis Ababa</p>
+        <p>📞 +251 911 000 000</p>
+        <p>✉️ info@bluecresthotel.com</p>
+        
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Bluecrest Hotel & Resorts | All Rights Reserved
+    </div>
+  </footer>
+
+  <script>
+    // Toggle mobile menu
+    document.getElementById('hamburger').addEventListener('click', () => {
+      const menu = document.getElementById('mobileMenu');
+      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    });
+
+    // Simple booking button behavior
+    function openBooking(roomName, price) {
+      alert(`Booking for ${roomName}\nPrice: $${price}/night`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bluecrest Hotel Exclusive Offers</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: #222;
+  background-color: #fafafa;
+}
+
+/* ==== HEADER ==== */
+.site-top {
+  position: fixed;
+  left: 0; right: 0; top: 0;
+  height: 64px;
+  background: rgba(6,22,30,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 30;
+}
+.brand { color: #fff; font-weight: 700; letter-spacing: 2px; }
+.logo-center { 
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: 10px; color: #fff; font-weight: 700; letter-spacing: 2px;
+}
+.btn { 
+  background: rgb(245, 243, 243); border: 1px solid rgba(255,255,255,0.16);
+  padding: 8px 12px; border-radius: 4px; color: #070707; cursor: pointer;
+}
+
+/* ==== OFFERS ==== */
+main.container {
+  padding: 100px 40px 60px;
+  max-width: 1300px;
+  margin: auto;
+}
+.section-title {
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #26a69a;
+}
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+.offer-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+.offer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.offer-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+.offer-info { padding: 18px; }
+.offer-info h3 { font-size: 20px; color: #26a69a; margin-bottom: 10px; }
+.offer-info p { color: #555; }
+
+/* ==== IMAGE MODAL ==== */
+#imageModal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+#imageModal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+#imageModal span {
+  position: absolute;
+  top: 20px; right: 35px;
+  color: white; font-size: 35px; cursor: pointer;
+}
+
+/* ==== FOOTER ==== */
+footer {
+  background: #061a2b;
+  color: #fff;
+  padding: 60px 50px 30px;
+  margin-top: 80px;
+}
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.footer-column { flex: 1; min-width: 250px; }
+.footer-column h3 {
+  font-size: 18px; margin-bottom: 18px;
+  border-bottom: 2px solid #00aaff;
+  padding-bottom: 4px;
+}
+.footer-column p, .footer-column a {
+  font-size: 15px; line-height: 1.7; color: #ccc; text-decoration: none;
+}
+.footer-column a:hover { color: #00aaff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin-top: 40px;
+  text-align: center;
+  padding-top: 20px;
+  color: #bbb;
+}
+
+
+.cta {
+      background: #26a69a; color: white; border: none; padding: 10px 20px; border-radius: 6px;
+      cursor: pointer; margin: 10px 0 20px; transition: background .3s; display:inline-block; text-decoration:none;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ==== HEADER ==== -->
+<div class="site-top">
+  <div class="brand">BLUECREST HOTEL AND RESORTS</div>
+  <div class="logo-center">EXCLUSIVE OFFERS</div>
+  <div class="right">
+   
+    <a class="btn" href="https://www.google.com/maps?q=Meskel+Square,+Addis+Ababa" target="_blank" rel="noopener">LOCATIONS ▾</a>
+
+   
+  </div>
+</div>
+
+<!-- ==== EXCLUSIVE OFFERS ==== -->
+<main class="container">
+  <h2 class="section-title">Exclusive Hotel Offers</h2>
+
+  <div class="offers-grid">
+
+    <div class="offer-card">
+      <img src="suites.jpg/suits.webp" alt="Deluxe Suite Offer">
+      <div class="offer-info">
+        <h3>Luxury Suite Weekend</h3>
+        <p>Enjoy 2 nights in our Deluxe Suite with free breakfast and spa access.</p>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <img src="bluecrest.jpg/pool.jpg" alt="Pool Offer">
+      <div class="offer-info">
+        <h3>Romantic Pool Escape</h3>
+        <p>Stay by our infinity pool with a candlelight dinner for two.</p>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <img src="bluecrest.jpg/family.jpg" alt="Family Stay">
+      <div class="offer-info">
+        <h3>Family Getaway</h3>
+        <p>Spacious rooms, free kids’ meals, and late checkout.</p>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <img src="look_around.jpg/spa.webp" alt="Spa Relaxation">
+      <div class="offer-info">
+        <h3>Spa & Wellness Retreat</h3>
+        <p>Unwind with a complimentary full-body massage and wellness package.</p>
+      </div>
+    </div>   <BR><BR>
+
+      <BR><BR>
+    
+    
+            <div style="margin-top:18px;">
+          <a class="cta" href="BlueCrest_Web.html">BACK</a>
+        </div>
+
+
+  </div>
+</main>
+
+<!-- ==== IMAGE MODAL ==== -->
+<div id="imageModal">
+  <span id="closeModal">&times;</span>
+  <img id="modalImage" src="">
+</div>
+
+<!-- ==== FOOTER ==== -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>BLUECREST HOTEL & RESORTS</h3>
+      <p>Experience comfort, luxury, and Ethiopian hospitality — your ideal escape in Addis Ababa.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>QUICK LINKS</h3>
+      <a href="BlueCrest_Web.html">Home</a><br>
+      <a href="bedroom.html">Rooms</a><br>
+      <a href="suits.html">Suits</a><br>
+      <a href="food.html">Dining</a><br>
+      <a href="wedding and celebratiion.html">Events</a><br>
+      <a href="Fitness and spa.html">Gym & Spa</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>CONTACT US</h3>
+      <p>📍 Meskel Square, Addis Ababa</p>
+      <p>📞 +251 911 000 000</p>
+      <p>✉️ info@bluecresthotel.com</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Bluecrest Hotel & Resorts | All Rights Reserved
+  </div>
+</footer>
+
+<!-- ==== JS ==== -->
+<script>
+// IMAGE MODAL
+const modal = document.getElementById('imageModal');
+const modalImg = document.getElementById('modalImage');
+const closeModal = document.getElementById('closeModal');
+
+document.querySelectorAll('.offer-card img').forEach(img => {
+  img.addEventListener('click', () => {
+    modal.style.display = 'flex';
+    modalImg.src = img.src;
+  });
+});
+
+closeModal.addEventListener('click', () => {
+  modal.style.display = 'none';
+});
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) modal.style.display = 'none';
+});
+</script>
+
+</body>
+</html>

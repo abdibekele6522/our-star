@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bluecrest Hotel Gallery</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: #222;
+  background-color: #fafafa;
+}
+
+/* ==== HEADER ==== */
+.site-top {
+  position: fixed;
+  left: 0; right: 0; top: 0;
+  height: 64px;
+  background: rgba(6,22,30,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 30;
+}
+.site-top .left { display: flex; gap: 18px; align-items: center; }
+.hamburger { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.hamburger span { width: 20px; height: 2px; background: #fff; border-radius: 2px; }
+.brand { color: #fff; font-weight: 700; letter-spacing: 2px; }
+.logo-center { position: absolute; left: 50%; transform: translateX(-50%); top: 10px; color: #fff; font-weight: 700; letter-spacing: 2px; }
+.site-top .right { display: flex; gap: 12px; align-items: center; }
+.btn { background: rgb(245, 243, 243); border: 1px solid rgba(255,255,255,0.16); padding: 8px 12px; border-radius: 4px; color: #070707; cursor: pointer; }
+
+/* ==== MOBILE MENU ==== */
+.mobile-menu { display: none; position: fixed; left: 0; right: 0; top: 64px; background: #071226; color: #fff; z-index: 29; padding: 12px; }
+.mobile-menu a { display: block; padding: 8px 0; color: #fff; text-decoration: none; }
+
+/* ==== GALLERY ==== */
+main.container {
+  padding: 100px 40px 60px;
+  max-width: 1300px;
+  margin: auto;
+}
+.section-title {
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #333;
+}
+.gallery-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  width:100%;
+}
+.card {
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+.card img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.card img:hover { transform: scale(1.05); }
+
+/* ==== IMAGE POPUP ==== */
+#imageModal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+#imageModal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+.cta {
+      background: #00aaff;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+.cta:hover {
+      background: #008ecc;
+    }
+#imageModal span {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: white;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ==== FOOTER ==== */
+footer {
+  background: #061a2b;
+  color: #fff;
+  padding: 60px 50px 30px;
+  margin-top: 80px;
+}
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+}
+.footer-column h3 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #00aaff;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+.footer-column p, .footer-column a {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #ccc;
+  text-decoration: none;
+}
+.footer-column a:hover { color: #00aaff; }
+.social-icons { margin-top: 12px; }
+.social-icons {
+    display: flex;
+    gap: 15px; /* space between icons */
+}
+.social-icons img {
+    width: 40px;
+}
+.social-icons a {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  background: #00aaff;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 32px;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+.social-icons a:hover { background: #fff; color: #00aaff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin-top: 40px;
+  text-align: center;
+  padding-top: 20px;
+  color: #bbb;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==== HEADER ==== -->
+<div class="site-top">
+  <div class="left">
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  <div class="brand">BLUECREST HOTEL AND RESORTS</div>
+  </div>
+  <div class="logo-center">BLUECREST GALLERY</div>
+  <div class="right">
+    <!--
+    <button class="btn">LOCATIONS ▾</button>
+    <button class="btn">BOOK</button>
+    -->
+    <a class="btn" href="https://www.google.com/maps/place/Meskel+Square,+Addis+Ababa" target="Meskel+Square,+Addis+Ababa">
+    LOCATIONS ▾
+  </a>
+
+  <!-- Booking Button -->
+  <a class="btn" href="hall reservation.html">
+    BOOK
+  </a>
+  </div>
+</div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="hotel.html">Hotel</a>
+  <a href="SUITES.html">Rooms & Suites</a>
+  <a href="Exclusive_Offers.html">Exclusive Offers</a>
+  <a href="Dining.html">Dining</a>
+  <a href="Events.html">Events</a>
+  <a href="hall.html">Meetings</a>
+  <a href="Wedding.html">Weddings</a>
+  <a href="spa.html">Spa & Pool</a>
+  <a href="gallary.html">Gallery</a>
+</div>
+
+<!-- ==== FIRST GALLERY ==== -->
+<main class="container">
+  <h2 class="section-title">Meeting and Events</h2>
+  <div class="gallery-row">
+    <div class="card"><img src="Hall.jpg/conference hall.avif" alt="Conference Hall"></div>
+    <div class="card"><img src="Hall.jpg/meeting Halls.avif" alt="Meeting Hall"></div>
+    <div class="card"><img src="Hall.jpg/MEETING.webp" alt="Meeting Room"></div>
+    <div class="card"><img src="Hall.jpg/progamm hall.avif" alt="Program Hall"></div>
+    <div class="card"><img src="Hall.jpg/VVIP Hall.avif" alt="VVIP Hall"></div>
+    <div class="card"><img src="celebration.jpg/events.jpg/meeeting.jpg" alt="Wedding Hall"></div>
+    <div class="card"><img src="celebration.jpg/events.jpg/meeeeting.jpg" alt="Wedding Hall"></div>
+    <div class="card"><img src="celebration.jpg/events.jpg/meeeeeeeeeeting.jpg" alt="Wedding Hall"></div>
+
+
+  </div>
+
+  <!-- ==== SECOND GALLERY ==== -->
+  <h2 class="section-title" style="margin-top:60px;">Wedding and Celebration</h2>
+  <div class="gallery-row">
+    <div class="card"><img src="celebration.jpg/vvip wedding.jpg" alt="Wedding Celebration 1"></div>
+    <div class="card"><img src="celebration.jpg/weddinng3.jpg" alt="Wedding Celebration 2"></div>
+    <div class="card"><img src="celebration.jpg/wedding.jpg" alt="Celebration 1"></div>
+    <div class="card"><img src="celebration.jpg/wedding1.jpg" alt="Celebration 2"></div>
+    <div class="card"><img src="celebration.jpg/weding.webp" alt="Celebration 2"></div>
+
+  </div>
+ <h2>
+  <button>
+         <div style="margin-top:18px;">
+          <a class="cta" href="hall reservation.html">BOOK NOW</a>
+          </button>
+          </h2>
+  
+
+</main>
+
+<!-- ==== IMAGE MODAL ==== -->
+<div id="imageModal">
+  <span id="closeModal">&times;</span>
+  <img id="modalImage" src="" alt="Full Image">
+</div>
+
+<!-- ==== FOOTER ==== -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>BLUECREST HOTEL & RESORTS</h3>
+      <p>Experience comfort, luxury, and Ethiopian hospitality at Bluecrest Hotel & Resorts — your perfect destination for leisure and business in Addis Ababa.</p>
+    </div>
+    <div class="footer-column">
+      <h3>QUICK LINKS</h3><br>
+      <a href="BlueCrest_Web.html">Home</a><br>
+      <a href="bedroom.html">Rooms & Suites</a><br>
+      <a href="food.html">Dining</a><br>
+      <a href="Meeting and Events.html">Events</a><br>
+      <a href="offer.html">Offer</a><br>
+      <a href="Fitness and spa.html">Spa & Pool</a>
+    </div>
+    <div class="footer-column">
+      <h3>CONTACT US</h3>
+      <p>📍 Meskel Square, Addis Ababa</p>
+      <p>📞 +251 911 000 000</p>
+      <p>✉️ info@bluecresthotel.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Bluecrest Hotel & Resorts | All Rights Reserved
+  </div>
+</footer>
+
+<!-- ==== JS ==== -->
+<script>
+document.getElementById('hamburger').addEventListener('click', () => {
+  const menu = document.getElementById('mobileMenu');
+  menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+});
+
+// === IMAGE MODAL SCRIPT ===
+const modal = document.getElementById('imageModal');
+const modalImg = document.getElementById('modalImage');
+const closeModal = document.getElementById('closeModal');
+
+document.querySelectorAll('.gallery-row img').forEach(img => {
+  img.addEventListener('click', () => {
+    modal.style.display = 'flex';
+    modalImg.src = img.src;
+  });
+});
+
+closeModal.addEventListener('click', () => {
+  modal.style.display = 'none';
+});
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) modal.style.display = 'none';
+});
+</script>
+
+</body>
+</html>

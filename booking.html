@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bluecrest Hotel & Resorts</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: #222;
+  background-color: #fafafa;
+}
+
+/* ==== NAVBAR ==== */
+.site-top {
+  position: fixed;
+  left: 0; right: 0; top: 0;
+  height: 64px;
+  background: rgba(6,22,30,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 30;
+}
+.site-top .left { display: flex; gap: 18px; align-items: center; }
+.hamburger { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.hamburger span { width: 20px; height: 2px; background: #fff; border-radius: 2px; }
+.brand { color: #fff; font-weight: 700; letter-spacing: 2px; }
+.logo-center { position: absolute; left: 50%; transform: translateX(-50%); top: 10px; color: #fff; font-weight: 700; letter-spacing: 2px; }
+.site-top .right { display: flex; gap: 12px; align-items: center; }
+.btn { background: rgb(245, 243, 243); border: 1px solid rgba(255,255,255,0.16); padding: 8px 12px; border-radius: 4px; color: #070707; cursor: pointer; }
+
+/* ==== MOBILE MENU ==== */
+.mobile-menu { display: none; position: fixed; left: 0; right: 0; top: 64px; background: #071226; color: #fff; z-index: 29; padding: 12px; }
+.mobile-menu a { display: block; padding: 8px 0; color: #fff; text-decoration: none; }
+
+/* ==== FOOTER ==== */
+footer {
+  background: #061a2b;
+  color: #fff;
+  padding: 60px 50px 30px;
+  margin-top: 120px;
+}
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+}
+.footer-column h3 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #00aaff;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+.footer-column p, .footer-column a {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #ccc;
+  text-decoration: none;
+}
+.footer-column a:hover {
+  color: #00aaff;
+}
+.social-icons {
+  margin-top: 12px;
+}
+.social-icons a {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  background: #00aaff;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 32px;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+.social-icons a:hover {
+  background: #fff;
+  color: #00aaff;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin-top: 40px;
+  text-align: center;
+  padding-top: 20px;
+  color: #bbb;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==== NAVBAR ==== -->
+<div class="site-top">
+  <div class="left">
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <div class="brand">BLUECREST HOTEL AND RESORTS</div>
+  </div>
+  <div class="logo-center">BLUECREST HOTEL</div>
+  <div class="right">
+    <button class="btn">LOCATIONS ▾</button>
+    <button class="btn">BOOK</button>
+  </div>
+</div>
+
+<!-- ==== MOBILE MENU ==== -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="hotel.html">Hotel</a>
+  <a href="SUITES.html">Rooms and Suites</a>
+  <a href="Exclusive_Offers.html">Exclusive Offers</a>
+  <a href="Dining.html">Dining</a>
+  <a href="Events.html">Events</a>
+  <a href="hall.html">Meetings</a>
+  <a href="Wedding.html">Weddings</a>
+  <a href="spa.html">Spa & Pool</a>
+  <a href="gallary.html">Gallery</a>
+</div>
+
+<!-- ==== PLACEHOLDER CONTENT ==== -->
+<div style="margin-top:100px; text-align:center; padding:100px 20px;">
+  <h1>Welcome to Bluecrest Hotel & Resorts</h1>
+  <p>This is a placeholder section between the header and footer.</p>
+</div>
+
+<!-- ==== FOOTER ==== -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>BLUECREST HOTEL & RESORTS</h3>
+      <p>Experience comfort, luxury, and Ethiopian hospitality at Bluecrest Hotel & Resorts — your perfect destination for leisure and business in Addis Ababa.</p>
+    </div>
+    <div class="footer-column">
+      <h3>QUICK LINKS</h3>
+      <a href="#">Home</a><br>
+      <a href="#">Rooms & Suites</a><br>
+      <a href="#">Dining</a><br>
+      <a href="#">Events</a><br>
+      <a href="#">Spa & Pool</a>
+    </div>
+    <div class="footer-column">
+      <h3>CONTACT US</h3>
+      <p>📍 Meskel Square, Addis Ababa</p>
+      <p>📞 +251 911 000 000</p>
+      <p>✉️ info@bluecresthotel.com</p>
+      <div class="social-icons">
+        <a href="#"><i>F</i></a>
+        <a href="#"><i>I</i></a>
+        <a href="#"><i>T</i></a>
+        <a href="#"><i>Y</i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Bluecrest Hotel & Resorts | All Rights Reserved
+  </div>
+</footer>
+
+<!-- ==== JAVASCRIPT ==== -->
+<script>
+// ==== Mobile Menu Toggle ====
+document.getElementById('hamburger').addEventListener('click', () => {
+  const menu = document.getElementById('mobileMenu');
+  menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+});
+</script>
+
+</body>
+</html>
